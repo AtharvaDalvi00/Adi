@@ -1,0 +1,154 @@
+
+<style>
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+  @keyframes sway { 0%,100%{transform:rotate(-4deg)} 50%{transform:rotate(4deg)} }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes petal-fall {
+    0% { transform: translateY(-40px) rotate(0deg); opacity:1; }
+    100% { transform: translateY(600px) rotate(360deg); opacity:0; }
+  }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+
+  body { margin:0; font-family: var(--font-sans); background: transparent; }
+  .page {
+    min-height: 580px;
+    background: linear-gradient(160deg, #fff0f5 0%, #fff8f0 50%, #f0f5ff 100%);
+    border-radius: 20px;
+    padding: 40px 24px 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .petals-bg { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+  .petal {
+    position:absolute;
+    font-size: 20px;
+    opacity: 0.7;
+    animation: petal-fall linear infinite;
+  }
+  .bouquet { animation: float 3s ease-in-out infinite; font-size: 80px; margin: 8px 0 16px; }
+  .sorry-tag {
+    background: #fff;
+    border: 1.5px solid #f9b8cc;
+    border-radius: 40px;
+    padding: 6px 20px;
+    font-size: 12px;
+    color: #c04a72;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    animation: fadeIn 0.6s ease both;
+  }
+  h1 {
+    font-size: 30px;
+    font-weight: 500;
+    color: #8B2252;
+    margin: 0 0 12px;
+    text-align: center;
+    animation: fadeIn 0.7s 0.1s ease both;
+  }
+  .message {
+    max-width: 360px;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.75;
+    color: #6b4060;
+    animation: fadeIn 0.8s 0.2s ease both;
+    margin-bottom: 28px;
+  }
+  .flowers-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+    animation: fadeIn 0.9s 0.3s ease both;
+  }
+  .flower-card {
+    background: #fff;
+    border: 1px solid #f5cedd;
+    border-radius: 16px;
+    padding: 14px 16px;
+    text-align: center;
+    width: 80px;
+  }
+  .flower-card .icon { font-size: 30px; animation: sway 2.5s ease-in-out infinite; display:block; }
+  .flower-card .name { font-size: 11px; color: #b06080; margin-top: 6px; }
+  .promise-box {
+    background: #fff;
+    border: 1px solid #f5cedd;
+    border-radius: 16px;
+    padding: 18px 24px;
+    max-width: 340px;
+    width: 100%;
+    margin-bottom: 28px;
+    animation: fadeIn 1s 0.4s ease both;
+  }
+  .promise-box .label { font-size: 11px; color: #b06080; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 10px; }
+  .promise-item { display:flex; align-items:center; gap:10px; font-size: 13px; color: #6b4060; padding: 5px 0; }
+  .promise-item .dot { width:6px; height:6px; border-radius:50%; background:#f48fb1; flex-shrink:0; }
+  .heart-btn {
+    background: #e8416e;
+    color: white;
+    border: none;
+    border-radius: 40px;
+    padding: 14px 36px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    animation: pulse 2s ease-in-out infinite, fadeIn 1s 0.5s ease both;
+    font-family: var(--font-sans);
+  }
+  .heart-btn:hover { background: #c03060; }
+  .signed { font-size: 13px; color: #b06080; margin-top: 20px; font-style: italic; animation: fadeIn 1s 0.6s ease both; }
+</style>
+
+<div class="page">
+  <div class="petals-bg" id="petals"></div>
+
+  <div class="bouquet">💐</div>
+  <div class="sorry-tag">A message for you</div>
+  <h1>I'm really sorry 🌸</h1>
+  <p class="message">
+    I know I was silent all day, and that wasn't okay.
+    You deserved to hear from me — a message, a check-in,
+    <em>something</em>. I'm sorry for the quiet.
+  </p>
+
+  <div class="flowers-row">
+    <div class="flower-card"><span class="icon">🌹</span><span class="name">For love</span></div>
+    <div class="flower-card"><span class="icon">🌷</span><span class="name">For you</span></div>
+    <div class="flower-card"><span class="icon">🌸</span><span class="name">For sorry</span></div>
+    <div class="flower-card"><span class="icon">💐</span><span class="name">For us</span></div>
+  </div>
+
+  <div class="promise-box">
+    <div class="label">My promises to you</div>
+    <div class="promise-item"><span class="dot"></span> I'll always reply, no matter how busy</div>
+    <div class="promise-item"><span class="dot"></span> A quick text so you know you're on my mind</div>
+    <div class="promise-item"><span class="dot"></span> You'll never feel ignored again</div>
+    <div class="promise-item"><span class="dot"></span> I'll make today up to you 💕</div>
+  </div>
+
+  <button class="heart-btn" onclick="sendPrompt('She forgave me! What should I do to make it up to her?')">
+    I forgive you 💖
+  </button>
+  <div class="signed">— with all my heart 🌷</div>
+</div>
+
+<script>
+  const petalsEl = document.getElementById('petals');
+  const emojis = ['🌸','🌷','🌹','✿','❀'];
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = emojis[i % emojis.length];
+    p.style.left = (Math.random() * 100) + '%';
+    p.style.animationDuration = (4 + Math.random() * 6) + 's';
+    p.style.animationDelay = (Math.random() * 6) + 's';
+    p.style.fontSize = (14 + Math.random() * 12) + 'px';
+    p.style.opacity = 0.4 + Math.random() * 0.5;
+    petalsEl.appendChild(p);
+  }
+</script>
